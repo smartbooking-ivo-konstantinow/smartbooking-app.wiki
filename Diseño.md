@@ -2,8 +2,8 @@
 
 ### Diagrama Entidad-Relación
 
+[DER-smartbooking-ivo.drawio](https://github.com/user-attachments/files/34668853/DER-smartbooking-ivo.drawio)
 
-[Diagrama sin título.drawio](https://github.com/user-attachments/files/34668836/Diagrama.sin.titulo.drawio)
 
 
 ### Modelo Relacional
