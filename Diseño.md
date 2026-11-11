@@ -2,7 +2,7 @@
 
 ### Diagrama Entidad-Relación
 
-[DER-smartbooking-ivo.drawio](https://github.com/user-attachments/files/34668853/DER-smartbooking-ivo.drawio)
+<img width="1607" height="656" alt="DER-Smart" src="https://github.com/user-attachments/assets/289bf9bc-1752-40b7-a95a-306d12ebc435" />
 
 
 
