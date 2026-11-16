@@ -5,6 +5,7 @@
 | Política | Vulnerabilidad / ataque que previene | Implementación | Control | Responsable |
 |---|---|---|---|---|
 | **1. Contraseñas robustas.** Mínimo 9 caracteres (más de 8), con al menos una letra, un número y un carácter especial. Se rechazan además contraseñas comunes, solo numéricas o similares a los datos del usuario. | Fuerza bruta y ataques de diccionario | Backend: `usuarios/validators.py` (`ComposicionPasswordValidator`) y `AUTH_PASSWORD_VALIDATORS` en `config/settings.py` ([PR](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/pull/4)). App: pendiente (#TK04). | Pruebas de valores límite y de composición en cada cambio del validador | Dev Backend |
+| **2 y 3. Autenticación JWT y control de sesiones.** Access de 15 min, refresh de 1 día, rotación del refresh con blacklist del anterior. Se eligió JWT frente a sesiones de servidor porque la app móvil no maneja cookies de forma nativa y la API es stateless; frente a un token simple de DRF, porque JWT vence solo y permite renovar sin reingresar la contraseña. | Robo de sesión, reutilización de tokens robados | `SIMPLE_JWT` y `REST_FRAMEWORK` en `config/settings.py` ([PR](URL_DEL_PR)) | Prueba de reutilización de refresh rotado (401) en cada cambio de autenticación | Dev Backend |
 
 ## Requerimiento ↔ Política
 <!-- Tabla: Requerimiento / Regla · Riesgo · Política aplicada · Evidencia -->
