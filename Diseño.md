@@ -199,17 +199,17 @@ flowchart LR
 
 | Pantalla | Captura | Descripción |
 |----------|---------|-------------|
-| Login | {{captura}} | Email y contraseña con `TextInputLayout.setError()`; enlace a Registro |
-| Registro | {{captura}} | Validación de contraseña robusta en vivo |
-| Inicio (Administrador) | {{captura}} | Menú con Reservas, Usuarios, Perfil, Sala y Contacto |
-| Inicio (Usuario) | {{captura}} | Menú sin la opción Usuarios |
-| Reservas | {{captura}} | RecyclerView con estados de carga, vacío y error; FAB para crear |
-| Detalle | {{captura}} | Datos de la reserva; Editar y Cancelar (con confirmación) |
-| Formulario | {{captura}} | Alta y edición con DatePicker/TimePicker |
-| Perfil | {{captura}} | Edición de nombre y apellido; Cerrar sesión |
-| Usuarios | {{captura}} | Solo Administrador: activar/desactivar con confirmación |
-| Sala | {{captura}} | Imagen de la sala |
-| Contacto | {{captura}} | Llamar, enviar email y ver la ubicación |
+| Login | <img width="200" alt="Login" src="https://github.com/user-attachments/assets/0be79eef-8fd5-426f-91b9-9090e8f9a6e5" /> | Email y contraseña (con botón para mostrarla); errores con `TextInputLayout.setError()`; enlace a Registro |
+| Registro | <img width="200" alt="Registro" src="https://github.com/user-attachments/assets/95070bbf-9e6c-4a9a-a7d4-11f0d44e4895" /> | Nombre, apellido, email, contraseña y confirmación; la regla de contraseña robusta se muestra debajo del campo |
+| Inicio (Administrador) | <img width="200" alt="Inicio administrador" src="https://github.com/user-attachments/assets/2ae6fb3d-5fc9-495c-8fea-cd8f86ecf1db" /> | Saludo con el nombre y menú: Todas las reservas, Usuarios, Mi perfil, La sala, Contacto y Cerrar sesión |
+| Inicio (Usuario) | <img width="200" alt="Inicio usuario" src="https://github.com/user-attachments/assets/dee999b5-0e07-46b4-a26b-3b3076d38527" /> | Mismo menú sin la opción Usuarios; "Mis reservas" en lugar de "Todas las reservas" (RN04/RN05) |
+| Reservas | <img width="200" alt="Listado de reservas" src="https://github.com/user-attachments/assets/8c04c26b-51ff-4328-822e-8101288397c0" /> | RecyclerView con fecha, horario y motivo; estados de carga, vacío y error; FAB + para crear |
+| Detalle | <img width="200" alt="Detalle de reserva" src="https://github.com/user-attachments/assets/1e8142ca-8b76-4ba4-9a48-50b450f5d9d3" /> | Datos recibidos por Intent; Editar y Cancelar reserva (con diálogo de confirmación) |
+| Formulario | <img width="200" alt="Formulario de reserva" src="https://github.com/user-attachments/assets/04c85a4f-4d2a-4ac8-bf8c-58e22a525db8" /> | Alta y edición con el mismo formulario; fecha y horas con DatePicker/TimePicker; motivo opcional |
+| Perfil | <img width="200" alt="Perfil" src="https://github.com/user-attachments/assets/dee4fcf4-99e8-4450-a233-993138c4d8a1" /> | Email y rol de solo lectura; edición de nombre y apellido; Cerrar sesión |
+| Usuarios | <img width="200" alt="Gestión de usuarios" src="https://github.com/user-attachments/assets/9d863e0c-16ad-4bac-bedd-553f5e48aa09" /> | Solo Administrador: activar/desactivar y cambio de rol, ambos con confirmación; tarjetas con contraste ≈10:1 |
+| Sala | <img width="200" alt="La sala" src="https://github.com/user-attachments/assets/9f3bc37f-3d4d-4dd9-9988-a6e3cb39d11c" /> | Imagen de la sala (con `contentDescription`), capacidad, equipamiento y horario |
+| Contacto | <img width="200" alt="Contacto" src="https://github.com/user-attachments/assets/3d6148c4-c298-4412-8c27-f1fd0beac057" /> | Llamar, escribir un email y ver la ubicación mediante Intents implícitos |
 
 ### Criterios de diseño y accesibilidad
 - Paleta homogénea; tarjetas con fondo #424242 y texto #FFFFFF (contraste ≈10:1, WCAG 1.4.3 AA).
