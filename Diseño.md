@@ -6,7 +6,7 @@
 </blockquote>
 <hr>
 <h2>1. Diagrama Entidad-Relación (DER)</h2>
-<p><a href="https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/DER-Smart.jpg?raw=true">DER SmartBooking</a></p>
+&lt;img width="1607" height="656" alt="DER SmartBooking" src="https://github.com/user-attachments/assets/5ff4e6a9-8f52-4840-a8a2-47c25f440b3b" /&gt;
 <p>Versión en texto (se genera a partir de los modelos de Django):</p>
 <pre><code class="language-mermaid">erDiagram
     USUARIO ||--o{ RESERVA : "realiza"
@@ -76,7 +76,7 @@ RN05 – Admin gestiona usuarios y ve todo | EsAdministrador + filtrado por rol
 
 ## 1. Diagrama Entidad-Relación (DER)
 
-![[DER SmartBooking](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/DER-Smart.jpg?raw=true)](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/DER-Smart.jpg?raw=true)
+<img width="1607" height="656" alt="DER SmartBooking" src="https://github.com/user-attachments/assets/5ff4e6a9-8f52-4840-a8a2-47c25f440b3b" />
 
 Versión en texto (se genera a partir de los modelos de Django):
 
