@@ -1,75 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Diseño – SmartBooking</h1>
-<blockquote>
-<p>Modelo de datos, arquitectura de la app y pantallas. La base de datos es la misma del sistema web SmartBooking (MySQL): la app no guarda datos propios, todo pasa por la API.</p>
-</blockquote>
-<hr>
-<h2>1.Diagrama Entidad-Relación (DER)</h2> 
-<img width="1607" height="656" alt="DER-Smart" src="https://github.com/user-attachments/assets/a04bdd7e-adfe-4bd7-82c0-f84009c27a33" />
-
-<p>Versión en texto (se genera a partir de los modelos de Django):</p>
-<pre><code class="language-mermaid">erDiagram
-    USUARIO ||--o{ RESERVA : "realiza"
-    USUARIO {
-        bigint id PK
-        varchar email UK "identificador de login"
-        varchar password "hash PBKDF2"
-        varchar first_name
-        varchar last_name
-        varchar rol "ADMIN | USUARIO"
-        boolean is_active
-        datetime date_joined
-        datetime last_login
-    }
-    RESERVA {
-        bigint id PK
-        bigint usuario_id FK
-        date fecha
-        time hora_inicio
-        time hora_fin "CHECK hora_fin &gt; hora_inicio"
-        varchar motivo
-        datetime creada
-        datetime modificada
-    }
-</code></pre>
-<p><strong>Relación:</strong> un Usuario realiza cero o muchas Reservas; cada Reserva pertenece a exactamente un Usuario (1 : N).
-En esta etapa el coworking tiene <strong>una sola sala</strong>, por eso no existe una entidad Sala: toda reserva es de esa sala (RN01 compara solo fecha y horario).</p>
-<hr>
-<h2>2. Modelo relacional</h2>
-<p><strong>usuarios_usuario</strong> (&lt;u&gt;id&lt;/u&gt;, email, password, first_name, last_name, rol, is_active, is_staff, is_superuser, date_joined, last_login)</p>
-<ul>
-<li>PK: <code>id</code> · UNIQUE: <code>email</code></li>
-<li><code>rol</code> ∈ {ADMIN, USUARIO}</li>
-</ul>
-<p><strong>reservas_reserva</strong> (&lt;u&gt;id&lt;/u&gt;, <em>usuario_id</em>, fecha, hora_inicio, hora_fin, motivo, creada, modificada)</p>
-<ul>
-<li>PK: <code>id</code> · FK: <code>usuario_id</code> → <code>usuarios_usuario(id)</code></li>
-<li>CHECK <code>reserva_fin_posterior_inicio</code>: <code>hora_fin &gt; hora_inicio</code> (RN03 también a nivel de base de datos)</li>
-</ul>
-<p>Tablas auxiliares generadas por Django: <code>usuarios_usuario_groups</code> y <code>usuarios_usuario_user_permissions</code> (relaciones N:M de permisos), <code>token_blacklist_outstandingtoken</code> y <code>token_blacklist_blacklistedtoken</code> (refresh tokens emitidos y revocados), además de las tablas internas de Django (<code>auth_*</code>, <code>django_*</code>).</p>
-<p><strong>Script completo:</strong> <a href="https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/smartbooking.sql"><code>docs/smartbooking.sql</code></a> (13 tablas; generado con <code>python manage.py exportar_esquema</code>).</p>
-<h3>Reglas de negocio en el modelo</h3>
-
-Regla | Dónde se garantiza
--- | --
-RN01 – Sin reservas superpuestas | ReservaSerializer.validate() (consulta de solapamiento, excluye la propia reserva al editar)
-RN02 – No reservar en el pasado | ReservaSerializer.validate() + ReservaValidator en la app
-RN03 – Fin posterior al inicio | ReservaSerializer.validate() + CHECK en MySQL + ReservaValidator en la app
-RN04 – Solo las reservas propias | ReservaViewSet.get_queryset() filtra por usuario_id
-RN05 – Admin gestiona usuarios y ve todo | EsAdministrador + filtrado por rol
-
-
-<h3>Criterios de diseño y accesibilidad</h3>
-<ul>
-<li>Paleta homogénea; tarjetas con fondo #424242 y texto #FFFFFF (contraste ≈10:1, WCAG 1.4.3 AA).</li>
-<li>Botones e íconos con área táctil de al menos 48 dp.</li>
-<li><code>contentDescription</code> en imágenes y botones de ícono para TalkBack.</li>
-<li>Mensajes de error claros junto al campo que los produce.</li>
-</ul>
-<p>Detalle en la página <a href="https://claude.ai/chat/Accesibilidad">Accesibilidad</a>.</p></body></html><!--EndFragment-->
-</body>
-</html># Diseño – SmartBooking
+# Diseño – SmartBooking
 
 > Modelo de datos, arquitectura de la app y pantallas. La base de datos es la misma del sistema web SmartBooking (MySQL): la app no guarda datos propios, todo pasa por la API.
 
@@ -124,7 +53,7 @@ En esta etapa el coworking tiene **una sola sala**, por eso no existe una entida
 
 Tablas auxiliares generadas por Django: `usuarios_usuario_groups` y `usuarios_usuario_user_permissions` (relaciones N:M de permisos), `token_blacklist_outstandingtoken` y `token_blacklist_blacklistedtoken` (refresh tokens emitidos y revocados), además de las tablas internas de Django (`auth_*`, `django_*`).
 
-**Script completo:** [`[docs/smartbooking.sql](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/smartbooking.sql)`](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/smartbooking.sql) (13 tablas; generado con `python manage.py exportar_esquema`).
+**Script completo:** [`docs/smartbooking.sql`](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend/blob/main/docs/smartbooking.sql) (13 tablas; generado con `python manage.py exportar_esquema`).
 
 ### Reglas de negocio en el modelo
 | Regla | Dónde se garantiza |
@@ -288,4 +217,4 @@ flowchart LR
 - `contentDescription` en imágenes y botones de ícono para TalkBack.
 - Mensajes de error claros junto al campo que los produce.
 
-Detalle en la página [[Accesibilidad](https://claude.ai/chat/Accesibilidad)](Accesibilidad).
+Detalle en la página [Accesibilidad](Accesibilidad).
