@@ -5,8 +5,10 @@
 <p>Modelo de datos, arquitectura de la app y pantallas. La base de datos es la misma del sistema web SmartBooking (MySQL): la app no guarda datos propios, todo pasa por la API.</p>
 </blockquote>
 <hr>
-<h2>1. Diagrama Entidad-Relación (DER)</h2>
-&lt;img width="1607" height="656" alt="DER SmartBooking" src="https://github.com/user-attachments/assets/5ff4e6a9-8f52-4840-a8a2-47c25f440b3b" /&gt;
+<h2>1. 
+<img width="1607" height="656" alt="DER-Smart" src="https://github.com/user-attachments/assets/a04bdd7e-adfe-4bd7-82c0-f84009c27a33" />
+Diagrama Entidad-Relación (DER)</h2>
+
 <p>Versión en texto (se genera a partir de los modelos de Django):</p>
 <pre><code class="language-mermaid">erDiagram
     USUARIO ||--o{ RESERVA : "realiza"
