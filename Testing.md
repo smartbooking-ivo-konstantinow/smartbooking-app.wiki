@@ -1,43 +1,9 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Testing – SmartBooking</h1>
-<blockquote>
-<p>Plan de pruebas, estrategia de automatización, planilla de casos, trazabilidad y evidencias
-del proyecto SmartBooking (app Android + API Django REST Framework + MySQL).</p>
-<p>Enlaces: <a href="https://claude.ai/chat/9afc4992-5e89-4c30-8520-6fb431fe73a4?artifact=9d64323a-675b-4ad8-8c1b-3b64005feb7f#3-planilla-de-test-cases">Planilla de Test Cases</a> · <a href="https://claude.ai/chat/9afc4992-5e89-4c30-8520-6fb431fe73a4?artifact=9d64323a-675b-4ad8-8c1b-3b64005feb7f#4-matriz-de-trazabilidad">Matriz de Trazabilidad</a> · <a href="https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1">Tablero Kanban</a> · <a href="https://claude.ai/chat/Accesibilidad">Accesibilidad</a> · <a href="https://claude.ai/chat/Ciberseguridad">Ciberseguridad</a></p>
-</blockquote>
-<hr>
-<h2>1. Plan de pruebas</h2>
-<h3>1.1 Objetivo</h3>
-<p>Verificar que la app SmartBooking y su API cumplen los requerimientos funcionales, las reglas de negocio
-RN01–RN05 y los requisitos de seguridad y accesibilidad, detectando defectos antes de la entrega.</p>
-<h3>1.2 Alcance</h3>
-
-Se prueba | No se prueba
--- | --
-Validaciones locales de la app (contraseña robusta, fechas y horarios) | Pruebas de carga, estrés y rendimiento
-Comunicación HTTP de la app (Retrofit, Interceptor, JWT, renovación del token, errores 400/401/403/500) | Compatibilidad con múltiples versiones de Android (se prueba en un único dispositivo Android 12)
-Contrato de los endpoints de la API (auth, perfil, reservas, usuarios) | Pruebas de penetración automatizadas
-Flujos críticos de interfaz (login y alta de reserva) | SPA web en Angular (se usa Django Admin para verificar la sincronización)
-Integración con otras apps mediante Intents (llamada, email) | Despliegue con HTTPS (el backend corre en entorno local)
-Accesibilidad (automática con espresso-accessibility y manual con TalkBack) |  
-Flujos completos de extremo a extremo (smoke sobre el APK instalado) |  
-
-
-<h2>8. Lecciones aprendidas</h2>
-<ul>
-<li><strong>Contaminación entre pruebas:</strong> en Postman, un token pisado por otro login generó falsos positivos. Se resolvió con variables separadas por usuario y limpieza al final de la colección.</li>
-<li><strong>Falso positivo en un caso de seguridad:</strong> AUT-API-30 (asignación masiva) estaba configurado como <code>GET</code>: el test pasaba porque leía el perfil y veía el rol sin cambios, pero nunca enviaba el <code>PUT</code> con <code>rol: ADMIN</code>. Se corrigió el método y se agregó la aserción "Los campos editables sí se actualizan", que falla si el request no modifica el perfil. Lección: un test debe verificar que la acción ocurrió, no solo el estado final.</li>
-<li><strong>Configuración fuera del repositorio:</strong> la colección dependía de <code>base_url</code> definida en el Postman local; ejecutada con Newman en limpio, fallaban los 31 requests. Se agregó <code>tests/api/smartbooking.postman_environment.json</code> al repositorio.</li>
-<li><strong>Fallo del entorno vs. fallo del producto:</strong> el error del runner de Gradle se diagnosticó y documentó sin registrarlo como bug de la app.</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html># Testing – SmartBooking
+# Testing – SmartBooking
 
 > Plan de pruebas, estrategia de automatización, planilla de casos, trazabilidad y evidencias
 > del proyecto SmartBooking (app Android + API Django REST Framework + MySQL).
 >
-> Enlaces: [[Planilla de Test Cases](https://claude.ai/chat/9afc4992-5e89-4c30-8520-6fb431fe73a4?artifact=9d64323a-675b-4ad8-8c1b-3b64005feb7f#3-planilla-de-test-cases)](#3-planilla-de-test-cases) · [[Matriz de Trazabilidad](https://claude.ai/chat/9afc4992-5e89-4c30-8520-6fb431fe73a4?artifact=9d64323a-675b-4ad8-8c1b-3b64005feb7f#4-matriz-de-trazabilidad)](#4-matriz-de-trazabilidad) · [[Tablero Kanban](https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1)](https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1) · [[Accesibilidad](https://claude.ai/chat/Accesibilidad)](Accesibilidad) · [[Ciberseguridad](https://claude.ai/chat/Ciberseguridad)](Ciberseguridad)
+> Enlaces: [Planilla de Test Cases](#3-planilla-de-test-cases) · [Matriz de Trazabilidad](#4-matriz-de-trazabilidad) · [Tablero Kanban](https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1) · [Accesibilidad](Accesibilidad) · [Ciberseguridad](Ciberseguridad)
 
 ---
 
