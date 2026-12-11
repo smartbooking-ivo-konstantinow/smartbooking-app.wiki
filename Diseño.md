@@ -1,6 +1,4 @@
-![al
-<img width="1607" height="656" alt="DER-Smart" src="https://github.com/user-attachments/assets/e77ca788-3791-4e04-a817-343d3ed02434" />
-t](url)<html>
+<html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Diseño – SmartBooking</h1>
 <blockquote>
