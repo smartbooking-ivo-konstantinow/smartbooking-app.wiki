@@ -27,7 +27,8 @@ Flujos completos de extremo a extremo (smoke sobre el APK instalado) |  
 <h2>8. Lecciones aprendidas</h2>
 <ul>
 <li><strong>Contaminación entre pruebas:</strong> en Postman, un token pisado por otro login generó falsos positivos. Se resolvió con variables separadas por usuario y limpieza al final de la colección.</li>
-<li><strong>Falsos positivos:</strong> un request configurado con el método equivocado "pasaba" sin probar lo que debía. Las aserciones verifican ahora el código de estado y el contenido de la respuesta.</li>
+<li><strong>Falso positivo en un caso de seguridad:</strong> AUT-API-30 (asignación masiva) estaba configurado como <code>GET</code>: el test pasaba porque leía el perfil y veía el rol sin cambios, pero nunca enviaba el <code>PUT</code> con <code>rol: ADMIN</code>. Se corrigió el método y se agregó la aserción "Los campos editables sí se actualizan", que falla si el request no modifica el perfil. Lección: un test debe verificar que la acción ocurrió, no solo el estado final.</li>
+<li><strong>Configuración fuera del repositorio:</strong> la colección dependía de <code>base_url</code> definida en el Postman local; ejecutada con Newman en limpio, fallaban los 31 requests. Se agregó <code>tests/api/smartbooking.postman_environment.json</code> al repositorio.</li>
 <li><strong>Fallo del entorno vs. fallo del producto:</strong> el error del runner de Gradle se diagnosticó y documentó sin registrarlo como bug de la app.</li>
 </ul></body></html><!--EndFragment-->
 </body>
@@ -201,9 +202,9 @@ Con el backend levantado y `crear_datos_demo` ejecutado:
 ```powershell
 cd smartbooking-backend
 npm install -g newman newman-reporter-htmlextra
-newman run tests/api/smartbooking.postman_collection.json -r "cli,htmlextra" --reporter-htmlextra-export tests/api/reporte-newman.html
+newman run tests/api/smartbooking.postman_collection.json -e tests/api/smartbooking.postman_environment.json -r "cli,htmlextra" --reporter-htmlextra-export tests/api/reporte-newman.html
 ```
-Resultado: **31/31** en verde · Reporte: `tests/api/reporte-newman.html`.
+Resultado: **31/31 requests, 51 aserciones** en verde · Reporte: `tests/api/reporte-newman.html`.
 La colección es reproducible: busca los IDs por email, genera la fecha de mañana en un pre-request y limpia al final lo que crea.
 
 ### 5.3 UI, sistema y accesibilidad (Espresso, con dispositivo)
@@ -244,5 +245,6 @@ Checklist con justificación y resultados: `docs/checklist-e2e.md` → **14/14 O
 
 ## 8. Lecciones aprendidas
 - **Contaminación entre pruebas:** en Postman, un token pisado por otro login generó falsos positivos. Se resolvió con variables separadas por usuario y limpieza al final de la colección.
-- **Falsos positivos:** un request configurado con el método equivocado "pasaba" sin probar lo que debía. Las aserciones verifican ahora el código de estado y el contenido de la respuesta.
+- **Falso positivo en un caso de seguridad:** AUT-API-30 (asignación masiva) estaba configurado como `GET`: el test pasaba porque leía el perfil y veía el rol sin cambios, pero nunca enviaba el `PUT` con `rol: ADMIN`. Se corrigió el método y se agregó la aserción "Los campos editables sí se actualizan", que falla si el request no modifica el perfil. Lección: un test debe verificar que la acción ocurrió, no solo el estado final.
+- **Configuración fuera del repositorio:** la colección dependía de `base_url` definida en el Postman local; ejecutada con Newman en limpio, fallaban los 31 requests. Se agregó `tests/api/smartbooking.postman_environment.json` al repositorio.
 - **Fallo del entorno vs. fallo del producto:** el error del runner de Gradle se diagnosticó y documentó sin registrarlo como bug de la app.
