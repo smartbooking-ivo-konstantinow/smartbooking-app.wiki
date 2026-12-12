@@ -36,7 +36,10 @@ Panel web para verificar la sincronización: **Django Admin** (`http://127.0.0.1
 ## Entregables
 
 - **APK:** [Releases](https://github.com/smartbooking-ivo-konstantinow/smartbooking-app/releases) *(pendiente)*
-- **Videos de demostración:** *(pendientes)*
+- **Videos de demostración (YouTube):**
+  1. [Demostración funcional (app Android + API Django)](https://youtu.be/rj_NC255Gc8)
+  2. [Ciberseguridad](https://youtu.be/LZe9H82EpL4)
+  3. [Testing](https://youtu.be/tluDsQLWM9A)
 
 ## Cómo ejecutarlo
 
