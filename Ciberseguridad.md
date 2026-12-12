@@ -5,7 +5,7 @@
 > Base conceptual: curso *Introducción a la Ciberseguridad* (Cisco Networking Academy) — principios de
 > confidencialidad, integridad y disponibilidad (tríada CIA), mínimo privilegio y defensa en profundidad.
 
-Repositorios: [smartbooking-app](https://github.com/smartbooking-ivo-konstantinow/smartbooking-app) · [smartbooking-backend](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend) · Video: *(enlace pendiente)*
+Repositorios: [smartbooking-app](https://github.com/smartbooking-ivo-konstantinow/smartbooking-app) · [smartbooking-backend](https://github.com/smartbooking-ivo-konstantinow/smartbooking-backend) · Video: [Ciberseguridad en YouTube](https://youtu.be/LZe9H82EpL4)
 
 **Roles simulados:** Dev Móvil · Dev Backend · QA · Responsable de Seguridad.
 
@@ -178,4 +178,4 @@ Ejecución: `newman run tests/api/smartbooking.postman_collection.json -e tests/
 ## 5. Evidencias
 - Reporte Newman: `smartbooking-backend/tests/api/reporte-newman.html`
 - Log de seguridad: `smartbooking-backend/logs/security.log` (no versionado; extracto real en la sección P8)
-- Video de la demostración de seguridad: *(enlace pendiente)*
+- Video de la demostración de seguridad: [https://youtu.be/LZe9H82EpL4](https://youtu.be/LZe9H82EpL4)
