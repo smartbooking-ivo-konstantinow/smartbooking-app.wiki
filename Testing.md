@@ -3,7 +3,7 @@
 > Plan de pruebas, estrategia de automatización, planilla de casos, trazabilidad y evidencias
 > del proyecto SmartBooking (app Android + API Django REST Framework + MySQL).
 >
-> Enlaces: [Planilla de Test Cases](#3-planilla-de-test-cases) · [Matriz de Trazabilidad](#4-matriz-de-trazabilidad) · [Tablero Kanban](https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1) · [Accesibilidad](Accesibilidad) · [Ciberseguridad](Ciberseguridad)
+> Video: [Testing en YouTube](https://youtu.be/tluDsQLWM9A) · Enlaces: [Planilla de Test Cases](#3-planilla-de-test-cases) · [Matriz de Trazabilidad](#4-matriz-de-trazabilidad) · [Tablero Kanban](https://github.com/orgs/smartbooking-ivo-konstantinow/projects/1/views/1) · [Accesibilidad](Accesibilidad) · [Ciberseguridad](Ciberseguridad)
 
 ---
 
